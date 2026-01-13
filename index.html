@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="./favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <title>weather Forecast</title>
+</head>
+
+<body>
+  <div class="header-banner">
+    <a href="#" class="creator-link">WEATHER FORECAST</a>
+  </div>
+  <div class="page">
+    <main class="main">
+      <div class="laptop" style="display: none;" id="section" type="text/x-handlebars-template">
+        <div class="sections">
+          <section class="section section-left">
+            <div class="info">
+              <form class="city-inner" onsubmit="event.preventDefault(); searchForm();">
+                <input type="text" class="search" id="search_input">
+                <button type="submit" class="search_icon"></button>
+              </form>
+              <div class="summary">
+                <div style="background-image: url('https:{{ current.condition.icon}}');" class="pic-main"></div>
+                <div class="weather">
+                  <div class="temp">
+                    {{ current.temp_c }} °C
+                  </div>
+                  <div class="weather-desc text-block">
+                    {{ current.condition.text }}
+                  </div>
+                </div>
+                <div class="city text-block">
+                  {{ location.name }},
+                  {{ location.country }}
+                </div>
+                <div class="date text-block">
+                  {{ location.localtime }}
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="section section-right">
+            <div class="section highlights">
+              <div class="title">
+                Today's Highlights
+              </div>
+              <div class="highlights-wrapper">
+                <div class="highlight">
+                  <div class="card">
+                    <div class="card-title">
+                      Wind
+                    </div>
+                    <div class="card-pic card-pic--wind"></div>
+                    <div class="card-info">
+                      <div class="card-justify">
+                        <div class="info-main">
+                          <div class="info-main-num">
+                            {{ current.wind_mph }}
+                          </div>
+                          <div class="info-main-text">
+                            m/s
+                          </div>
+                        </div>
+                        <div class="info-main">
+                          <div class="info-main-num">
+                            {{ current.wind_degree }}
+                          </div>
+                          <div class="info-main-text">
+                            deg
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-small">
+                    <div class="card-small-title">
+                      Wind gusts
+                    </div>
+                    <div class="card-small-info">
+                      <div class="card-small-data">
+                        <div class="info-main-num">
+                          {{ current.gust_mph }}
+                        </div>
+                        <div class="info-main-text">
+                          m/s
+                        </div>
+                      </div>
+                      <div class="card-small-hint">
+                        <div class="card-small-pic card-small-pic--wind"></div>
+                        <div class="card-small-text text-egorova">
+                          Learn
+                          <a href="https://www.windy.com/articles/weather-phenomena-what-s-the-difference-between-sustained-winds-and-wind-gusts-10390?satellite,7.787,115.115,5"
+                            target="_blank">more</a>
+                          about gusts
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="highlight">
+                  <div class="card">
+                    <div class="card-title">
+                      Pressure
+                    </div>
+                    <div class="card-pic card-pic--pressure"></div>
+                    <div class="card-info">
+                      <div class="card-centered">
+                        <div class="info-main">
+                          <div class="info-main-num">
+                            {{ current.pressure_mb }}
+                          </div>
+                          <div class="info-main-text">
+                            mm
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-small">
+                    <div class="card-small-title">
+                      Feels like
+                    </div>
+                    <div class="card-small-info">
+                      <div class="card-small-data">
+                        <div class="info-main-num">
+                          {{ current.feelslike_c }}
+                        </div>
+                        <div class="info-main-text">
+                          °C
+                        </div>
+                      </div>
+                      <div class="card-small-hint">
+                        <div class="card-small-pic card-small-pic--margin card-small-pic--pressure"></div>
+                        <div class="card-small-text">
+                          How hot or cold it really feels
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="highlight">
+                  <div class="card">
+                    <div class="card-title">
+                      Sunrise and sunset
+                    </div>
+                    <div class="card-pic card-pic--sun"></div>
+                    <div class="card-info">
+                      <div class="states">
+                        <div class="state">
+                          <div class="state-pic"></div>
+                          <div class="state-title">
+                            Sunrise
+                          </div>
+                          <div class="state-time">
+                            {{ forecast.forecastday.0.astro.sunrise }}
+                          </div>
+                        </div>
+                        <div class="state">
+                          <div class="state-pic state-pic--flipped"></div>
+                          <div class="state-title">
+                            Sunset
+                          </div>
+                          <div class="state-time">
+                            {{ forecast.forecastday.0.astro.sunset }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-small">
+                    <div class="card-small-title">
+                      Cloudiness
+                    </div>
+                    <div class="card-small-info">
+                      <div class="card-small-data">
+                        <div class="info-main-num">
+                          {{ current.cloud }}
+                        </div>
+                        <div class="info-main-text">
+                          %
+                        </div>
+                      </div>
+                      <div class="card-small-hint">
+                        <div class="card-small-pic card-small-pic--sun"></div>
+                        <div class="card-small-text">
+                          The sky fraction obscured by clouds
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="sections">
+          <section class="section-bottom">
+            <div class="block-bottom">
+              <div class="block-bottom-inner">
+                <div class="block-bottom-pic pic-coords"></div>
+                <div class="block-bottom-texts">
+                  <div class="block-bottom-text-block">
+                    <div class="block-bottom-text-block-title">
+                      Longitude: {{ location.lon }}
+                    </div>
+                    <div class="block-bottom-text-block-desc">
+                      Longitude measures distance east or west of the prime meridian.
+                    </div>
+                  </div>
+                  <div class="block-bottom-text-block">
+                    <div class="block-bottom-text-block-title">
+                      Latitude: {{ location.lat }}
+                    </div>
+                    <div class="block-bottom-text-block-desc">
+                      Latitude lines start at the equator (0 degrees latitude) and run east and west, parallel to the
+                      equator.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="section-bottom">
+            <div class="block-bottom">
+              <div class="block-bottom-inner">
+                <div class="block-bottom-pic pic-humidity"></div>
+                <div class="block-bottom-texts">
+                  <div class="block-bottom-text-block">
+                    <div class="block-bottom-text-block-title">
+                      Humidity: {{ current.humidity }} %
+                    </div>
+                    <div class="block-bottom-text-block-desc">
+                      Humidity is the concentration of water vapor present in the air. Water vapor, the gaseous state of
+                      water, is generally invisible to the human eye.
+                      <br /><br />
+                      The same amount of water vapor results in higher relative humidity in cool air than warm air.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+  <script>
+    var source = document.getElementById("section").innerHTML;
+
+    function fetchWeatherData(location) {
+      fetch(`https://api.weatherapi.com/v1/forecast.json?key=ae06ff5e4c1948fcb49110058230909&q=${location}&days=1&aqi=no&alerts=no`, {
+        method: "POST",
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+        .then(response => response.json())
+        .then(data => {
+          updateWeatherDisplay(data);
+        })
+        .catch(err => {
+          console.log(err);
+        });
+    }
+
+    function updateWeatherDisplay(data) {
+      console.log(data)
+      var template = Handlebars.compile(source);
+      var context = data;
+      var html = template(context);
+      var sectionElement = document.getElementById("section");
+      sectionElement.innerHTML = html;
+      sectionElement.setAttribute("style", "display: block");
+    }
+
+    function searchForm() {
+      var searchInput = document.getElementById("search_input").value;
+      fetchWeatherData(searchInput);
+    }
+
+
+    fetch(`https://pro.ip-api.com/json/?fields=status,message,country,city&key=laVyHY6qkbOMv1N`, {
+      method: "POST",
+      mode: 'cors',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+      .then(response => response.json())
+      .then(data => {
+        console.log(data);
+        fetchWeatherData("Pollachi"); // Use this function to fetch data on page loading
+      })
+      .catch(err => {
+        console.log(err);
+      });
+  </script>
+</body>
+
+</html>
